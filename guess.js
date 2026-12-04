@@ -21,7 +21,7 @@ if(difficulty == "E"){
     while (response != unknow){
         i++
         console.log("Choisissez un nombre entre 0 et 20 \n");
-        var response = Number( await rl.question("?"));
+        var response = Number( await rl.question("?\n"));
 
         if (response > unknow){
             console.log("C'est -");
@@ -37,7 +37,7 @@ else if(difficulty == "N"){
     while (response != unknow){
         i++
         console.log("Choisissez un nombre entre 0 et 50 \n");
-        var response = Number( await rl.question("?"));
+        var response = Number( await rl.question("?\n"));
 
         if (response > unknow){
             console.log("C'est -");
@@ -53,7 +53,7 @@ else if(difficulty == "H"){
     while (response != unknow){
         i++
         console.log("Choisissez un nombre entre 0 et 100 \n");
-        var response = Number( await rl.question("?"));
+        var response = Number( await rl.question("?\n"));
 
         if (response > unknow){
             console.log("C'est -");
