@@ -1,5 +1,5 @@
 import readline from 'node:readline/promises';
-import { stdin as input, stdout as output } from 'node:process';
+import { exit, stdin as input, stdout as output } from 'node:process';
 import { diff } from 'node:util';
 
 
@@ -17,11 +17,11 @@ if (difficulty != "H" && difficulty != "N" && difficulty != "E"){
     }
 }
 
-else if(difficulty == "E"){
+if(difficulty == "E"){
     var unknow = Math.floor(Math.random() * 21 );
     while (response != unknow){
         i++
-        console.log("Choisissez un nombre entre 0 et 100 \n");
+        console.log("Choisissez un nombre entre 0 et 20 \n");
         var response = Number( await rl.question("?"));
 
         if (response > unknow){
@@ -37,7 +37,7 @@ else if(difficulty == "N"){
     var unknow = Math.floor(Math.random() * 51 );
     while (response != unknow){
         i++
-        console.log("Choisissez un nombre entre 0 et 100 \n");
+        console.log("Choisissez un nombre entre 0 et 50 \n");
         var response = Number( await rl.question("?"));
 
         if (response > unknow){
@@ -65,6 +65,7 @@ else if(difficulty == "H"){
     }
 }
 console.log("Bien jouer le nombre etait bien ", unknow, " et vous avez reussi en ", i, " essais")
+process.exit();
 
 
 
