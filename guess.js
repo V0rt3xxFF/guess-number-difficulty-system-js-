@@ -1,6 +1,5 @@
 import readline from 'node:readline/promises';
 import { exit, stdin as input, stdout as output } from 'node:process';
-import { diff } from 'node:util';
 
 
 const rl = readline.createInterface({ input, output });
