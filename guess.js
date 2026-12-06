@@ -4,68 +4,204 @@ import { exit, stdin as input, stdout as output } from 'node:process';
 
 const rl = readline.createInterface({ input, output });
 
-
+//Guess Number
+var tries = 0
+var erreur = 3
 var response = ''
 var i = 0
-var difficulty = await rl.question("Quelle difficulte voulez vous choisir?\nE = Easy\nN = Normal\nH = Hard\n\n")
 
-if (difficulty != "H" && difficulty != "N" && difficulty != "E"){
-    while (difficulty != "H" && difficulty != "N" && difficulty != "E"){
-        console.log("Choisissez une difficulte valable\n")
-        var difficulty = await rl.question("Quelle difficulte voulez vous choisir?\nE = Easy\nN = Normal\nH = Hard\n\n")
+//Pierre, Feuille, Ciseaux
+var user = ''
+var bot = ''
+let choix = ["Pierre", "Feuille", "Ciseaux"];
+
+//Jeux de des
+
+
+console.log("Bienvenue dans la selection de mini jeux")
+console.log("Choisissez un mini jeux!\n")
+console.log("1 = GUESS NUMBER\n2 = Pierre, Feuille, Ciseaux\n3 = Jeux de des")
+var game = await rl.question("Quelle jeux voulez vous choisir?(1, 2 ou 3)\n\n")
+
+
+//Guess Number
+if (game == 1){
+    console.log("Bienvenue dans le Guess Number")
+    if (difficulty != "H" && difficulty != "N" && difficulty != "E"){
+        while (difficulty != "H" && difficulty != "N" && difficulty != "E"){
+            console.log("Choisissez une difficulte valable\n")
+            var difficulty = await rl.question("Quelle difficulte voulez vous choisir?\nE = Easy\nN = Normal\nH = Hard\n\n")
+        }
+    }
+
+    if(difficulty == "E"){
+        var unknow = Math.floor(Math.random() * 21 );
+        while (response != unknow){
+            i++
+            console.log("Choisissez un nombre entre 0 et 20 \n");
+            var response = Number( await rl.question("?\n"));
+
+            if (response >= 0 && response <= 20){
+                if (response > unknow){
+                    console.log("C'est -");
+                }
+                else{
+                    console.log("C'est +");
+                }
+            }
+
+            else{
+                if (response < 0 || response > 20){
+                    tries++
+                    erreur=erreur-1
+                    console.log("Choisissez un nombre dans la bonne plage de nombre si vous continuez ",erreur, " fois vous serez ejecter du prgrm");
+
+                if (tries === 3){
+                    console.log ("Je t'avais prevenu")
+                    process.exit();
+                }
+                }
+            }
+        }
+    }
+
+    else if(difficulty == "N"){
+        var unknow = Math.floor(Math.random() * 51 );
+        while (response != unknow){
+            i++
+            console.log("Choisissez un nombre entre 0 et 50 \n");
+            var response = Number( await rl.question("?\n"));
+
+            if (response >= 0 && response <= 50){
+                if (response > unknow){
+                    console.log("C'est -");
+                }
+                else{
+                    console.log("C'est +");
+                }
+            }
+
+            else{
+                if (response < 0 || response > 50){
+                    tries++
+                    erreur=erreur-1
+                    console.log("Choisissez un nombre dans la bonne plage de nombre si vous continuez ",erreur, " fois vous serez ejecter du prgrm");
+
+                if (tries === 3){
+                    console.log ("Je t'avais prevenu")
+                    process.exit();
+                }
+                }
+            }
+        }
+    }
+
+    else if(difficulty == "H"){
+        var unknow = Math.floor(Math.random() * 101 );
+        while (response != unknow){
+            i++
+            console.log("Choisissez un nombre entre 0 et 100 \n");
+            var response = Number( await rl.question("?\n"));
+
+            if (response >= 0 && response <= 100){
+                if (response > unknow){
+                    console.log("C'est -");
+                }
+                else{
+                    console.log("C'est +");
+                }
+            }
+
+            else{
+                if (response < 0 || response > 100){
+                    tries++
+                    erreur=erreur-1
+                    console.log("Choisissez un nombre dans la bonne plage de nombre si vous continuez ",erreur, " fois vous serez ejecter du prgrm");
+
+                if (tries === 3){
+                    console.log ("Je t'avais prevenu")
+                    process.exit();
+                }
+                }
+            }
+        }
+    }
+    console.log("Bien jouer le nombre etait bien ", unknow, " et vous avez reussi en ", i, " essais")
+    process.exit();
+}
+
+
+//Pierre, Feuille, Ciseaux
+else if (game == 2){
+    console.log("Bienvenue dans le pierre, feuille, ciseaux")
+    var user = Number(await rl.question("Choisissez entre pierre, feuille ou ciseaux (0 = pierre 1 = feuille 2 = ciseaux)\n"));
+
+    if (user == 0){
+        var user = "pierre"
+    }
+    else if (user == 1){
+        var user = "feuille"
+    }
+    else if (user == 2){
+        var user = "ciseaux"
+    }
+    
+    let random = Math.floor(Math.random() * choix.length);
+
+    let ordinateur = choix[random];
+
+    if (user == 'pierre' || user == 'feuille' || user == 'ciseaux'){
+        if (user == 'pierre' && ordinateur == choix[2]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Bien jouer!!")
+            process.exit();
+        }
+
+        else if (user == 'feuille' && ordinateur == choix[0]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Bien jouer!!")
+            process.exit();
+        }
+
+        else if (user == 'ciseaux' && ordinateur == choix[1]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Bien jouer!!")
+            process.exit();
+        }
+
+        else if (user == 'pierre' && ordinateur == choix[1]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous avez perdus!!")
+            process.exit();
+        }
+
+        else if (user == 'feuille' && ordinateur == choix[2]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous avez perdus!!")
+            process.exit();
+        }
+
+        else if (user == 'ciseaux' && ordinateur == choix[0]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous avez perdus!!")
+            process.exit();
+        }
+    }
+
+    else{
+        console.log("Choisissez une combinaison valable")
+        process.exit();
     }
 }
 
-if(difficulty == "E"){
-    var unknow = Math.floor(Math.random() * 21 );
-    while (response != unknow){
-        i++
-        console.log("Choisissez un nombre entre 0 et 20 \n");
-        var response = Number( await rl.question("?\n"));
 
-        if (response > unknow){
-            console.log("C'est -");
-        }
-        else{
-            console.log("C'est +");
-        }
-    }
+//Jeux de des
+else if (game == 3){
+    console.log("Bienvenue dans le jeux de des")
 }
-
-else if(difficulty == "N"){
-    var unknow = Math.floor(Math.random() * 51 );
-    while (response != unknow){
-        i++
-        console.log("Choisissez un nombre entre 0 et 50 \n");
-        var response = Number( await rl.question("?\n"));
-
-        if (response > unknow){
-            console.log("C'est -");
-        }
-        else{
-            console.log("C'est +");
-        }
-    }
-}
-
-else if(difficulty == "H"){
-    var unknow = Math.floor(Math.random() * 101 );
-    while (response != unknow){
-        i++
-        console.log("Choisissez un nombre entre 0 et 100 \n");
-        var response = Number( await rl.question("?\n"));
-
-        if (response > unknow){
-            console.log("C'est -");
-        }
-        else{
-            console.log("C'est +");
-        }
-    }
-}
-console.log("Bien jouer le nombre etait bien ", unknow, " et vous avez reussi en ", i, " essais")
-process.exit();
-
-
-
-
