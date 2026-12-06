@@ -16,6 +16,10 @@ var bot = ''
 let choix = ["Pierre", "Feuille", "Ciseaux"];
 
 //Jeux de des
+var firstdes = 0
+var seconddes = 0
+var BOT = 0
+var tab = []
 
 
 console.log("Bienvenue dans la selection de mini jeux")
@@ -202,6 +206,68 @@ else if (game == 2){
 
 
 //Jeux de des
-else if (game == 3){
-    console.log("Bienvenue dans le jeux de des")
+else if (game == 3) {
+    let score = 0;
+    BOT = 0;
+
+    console.log("Bienvenue dans le jeu de dés");
+
+    while (score < 50 && BOT < 50) {
+
+        console.log("Lancement de ton premier dé");
+        var firstdes = Math.floor(Math.random() * 6) + 1;
+
+        console.log("Lancement de ton deuxième dé");
+        var seconddes = Math.floor(Math.random() * 6) + 1;
+
+        score += firstdes + seconddes;
+
+        console.log("Tu as obtenu :", firstdes + seconddes);
+        console.log("Votre score actuel :", score);
+
+
+        console.log("Au tour de votre bot de lancer les dés");
+
+        console.log("Lancement de son premier dé");
+        var firstdesbot = Math.floor(Math.random() * 6) + 1;
+
+        console.log("Lancement de son deuxième dé");
+        var seconddesbot = Math.floor(Math.random() * 6) + 1;
+
+        BOT += firstdesbot + seconddesbot;
+
+        console.log("Le BOT a obtenu :", firstdesbot + seconddesbot);
+        console.log("Score du BOT actuel :", BOT);
+
+
+        if (score > 50) {
+            console.log("Vous êtes au-dessus de 50");
+            score -= firstdes + seconddes;
+            console.log("Votre score revient à :", score);
+        }
+
+        if (BOT > 50) {
+            console.log("Le BOT est au-dessus de 50");
+            BOT -= firstdesbot + seconddesbot;
+            console.log("Le score du BOT revient à :", BOT);
+        }
+
+        console.log("\n-----------------------------\n");
+    }
+
+
+    if (score == 50 && BOT == 50) {
+        console.log("Vous êtes à égalité !");
+        process.exit();
+    }
+
+    else if (score == 50) {
+        console.log("Bien joué, vous avez gagné !!!");
+        process.exit();
+    }
+
+    else if (BOT == 50) {
+        console.log("Dommage, le BOT a gagné !");
+        process.exit();
+    }
 }
