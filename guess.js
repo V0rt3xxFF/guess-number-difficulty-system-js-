@@ -196,6 +196,27 @@ else if (game == 2){
             console.log("Vous avez perdus!!")
             process.exit();
         }
+
+        else if (user == 'pierre' && ordinateur == choix[0]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous etes egalite")
+            process.exit();
+        }
+
+        else if (user == 'feuille' && ordinateur == choix[1]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous etes egalite")
+            process.exit();
+        }
+
+        else if (user == 'ciseaux' && ordinateur == choix[2]){
+            console.log("Choix du bot = ", ordinateur);
+            console.log("Votre choix = ", user);
+            console.log("Vous etes egalite")
+            process.exit();
+        }
     }
 
     else{
